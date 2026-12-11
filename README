@@ -1,0 +1,37 @@
+# Smart Building Energy Management System (Console)
+
+An object-oriented C++17 console simulation of a building's electricity use. A building has rooms, rooms have devices (lights, fans, air conditioners, heaters), and the program calculates power, energy and cost, checks room comfort, and optimizes consumption through a text menu.
+
+## Features
+- Device hierarchy with inheritance and polymorphism (`ElectricalDevice` and four derived classes)
+- Power, energy (kWh) and cost calculation per device, room and building
+- Comfort-range check for every room
+- Priority-based optimization: lights and fans are lowered to saving levels, AC and heaters stay manual
+- Baseline vs optimized comparison with text bar charts (4.68 % saving on the sample building)
+- Save, load and export through text files, with validation of every record
+- Input validation and exception handling, with no STL containers (raw arrays and `new`/`delete[]`)
+
+## Menu
+Load files, create building, add room, add device, remove device, switch devices on/off, adjust settings, edit room, view details, energy dashboard, run optimization, compare baseline vs optimized, reset to baseline, set runtime, save, export results.
+
+## Build and run
+    g++ -std=c++17 main.cpp room.cpp Building.cpp -o main.exe
+    ./main.exe
+
+Run from the folder that contains `building.txt` and `devices.txt`. Choose option 1 to load them.
+
+## Files
+| File | Purpose |
+|---|---|
+| `ElectricalDevice.h` | Abstract base class |
+| `Light.h`, `Fan.h`, `AirConditioner.h`, `Heater.h` | Device classes |
+| `room.h`, `room.cpp` | Room with devices and comfort range |
+| `Building.h`, `Building.cpp` | Building, totals, optimization |
+| `DataLogger.h` | Save, load and export |
+| `main.cpp` | Console menu |
+
+## Tech
+C++17
+
+## Course
+OOP CEP (CL1004/CS1004), FAST NUCES Islamabad, Fall 2026
